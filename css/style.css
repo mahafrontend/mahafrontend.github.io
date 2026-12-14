@@ -24,8 +24,8 @@ img { max-width: 100%; }
 /* ===== Hero ===== */
 .hero {
   position: relative; height: 100svh; min-height: 620px; overflow: hidden; isolation: isolate; color: #fff;
-    /* plain dark background: the beam is the only light */
-  background: #111; }
+  background: radial-gradient(70% 80% at 62% 38%, #cfcfcf 0%, #8a8a8a 35%, #2b2b2b 75%, #0c0c0c 100%);
+}
 
 .hero::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: linear-gradient(90deg, rgba(0,0,0,.55) 0%, transparent 50%), linear-gradient(0deg, rgba(0,0,0,.6) 0%, transparent 40%); }
@@ -155,8 +155,8 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 24px); }
 
 /* ===== About (spotlight poster) ===== */
 .look { margin-top: clamp(32px, 6vw, 64px); overflow: hidden; color: #fff;
-  /* same light as the hero */
-  background: radial-gradient(70% 80% at 62% 38%, #cfcfcf 0%, #3c3c3c 35%, #2b2b2b 75%, #0c0c0c 100%); }
+  /* plain dark background: the beam is the only light */
+  background: #111; }
 .look-stage { position: relative; min-height: clamp(600px, 78svh, 760px); padding: clamp(24px, 4vw, 48px); }
 
 .look-title { position: relative; z-index: 2; margin: 0; text-align: center; white-space: nowrap; text-transform: uppercase;
