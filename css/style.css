@@ -24,8 +24,9 @@ img { max-width: 100%; }
 /* ===== Hero ===== */
 .hero {
   position: relative; height: 100svh; min-height: 620px; overflow: hidden; isolation: isolate; color: #fff;
-  background: radial-gradient(70% 80% at 62% 38%, #cfcfcf 0%, #8a8a8a 35%, #2b2b2b 75%, #0c0c0c 100%);
-}
+    /* plain dark background: the beam is the only light */
+  background: #111; }
+
 .hero::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: linear-gradient(90deg, rgba(0,0,0,.55) 0%, transparent 50%), linear-gradient(0deg, rgba(0,0,0,.6) 0%, transparent 40%); }
 
@@ -188,8 +189,10 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 24px); }
 
 /* ===== Tablet ===== */
 @media (max-width: 960px) {
-  .look-stage { min-height: 0; padding-bottom: 32px; }
-  .look-bio { position: relative; left: auto; top: auto; width: auto; margin-top: clamp(420px, 70vw, 560px); }
+   /* About: same order as the laptop — title, beam to the bottom-right corner, then the bio */
+  .look-stage { display: flex; flex-direction: column; min-height: 0; padding-bottom: 36px; }
+  .spot { position: relative; right: auto; bottom: auto; align-self: flex-end; width: clamp(110px, 24vw, 160px); margin: clamp(170px, 42vw, 300px) 2% 0 0; }
+  .look-bio { position: relative; left: auto; top: auto; width: auto; margin-top: 40px; }
   .projects, .cards { grid-template-columns: 1fr 1fr; }
   .split { grid-template-columns: 1fr; }
   .contact { grid-template-columns: 1fr 1fr; }
@@ -209,9 +212,8 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 24px); }
   .marquee { padding-left: 18px; }
   .m-label { display: none; }
   .m-track span { font-size: 18px; }
-  .spot { right: 12%; bottom: auto; top: clamp(330px, 92vw, 400px); width: 120px; }
-  .edge { font-size: 10.5px; }
-  .look-bio { margin-top: clamp(370px, 100vw, 430px); }
+  .edge { display: none; } /* the beam is too short on phones for the two lines */
+  .spot { margin-top: clamp(190px, 58vw, 260px); }
   .nav.open { display: flex; }
   .projects, .cards, .contact { grid-template-columns: 1fr; }
   .c-list { border-left: 0; padding-left: 0; }
