@@ -213,7 +213,14 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 24px); }
   .m-label { display: none; }
   .m-track span { font-size: 18px; }
   .edge { display: none; } /* the beam is too short on phones for the two lines */
-  .spot { margin-top: clamp(190px, 58vw, 260px); }
+    /* About on phones: same idea as the laptop — greeting on the left, beam to the photo on the right, bio underneath */
+  .look-stage { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
+  .look-title { grid-column: 1 / -1; }
+  .spot { grid-column: 2; grid-row: 2; justify-self: end; margin-top: clamp(190px, 58vw, 260px); }
+  .look-bio { display: contents; }
+  .look-lead { grid-column: 1; grid-row: 2; align-self: end; max-width: 150px; margin: 0; font-size: 34px; line-height: 1; }
+  .look-bio p:not(.look-lead) { grid-column: 1 / -1; margin: 28px 0 18px; }
+  .look-btn { grid-column: 1 / -1; justify-self: start; }
   .nav.open { display: flex; }
   .projects, .cards, .contact { grid-template-columns: 1fr; }
   .c-list { border-left: 0; padding-left: 0; }
