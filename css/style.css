@@ -133,7 +133,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 24px); }
 
 /* Contact */
 .contact {
-  position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr 200px; gap: 24px; align-items: center;
+  position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; align-items: center;
   border: 1px solid var(--line); margin-top: -1px; padding: clamp(20px, 3vw, 32px); background: var(--panel); overflow: hidden;
 }
 .c-title h2 { font: 400 clamp(22px, 2.4vw, 30px)/1.15 var(--sans); text-transform: uppercase; }
@@ -155,7 +155,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 24px); }
 /* ===== About (spotlight poster) ===== */
 .look { margin-top: clamp(32px, 6vw, 64px); overflow: hidden; color: #fff;
   /* same light as the hero */
-  background: radial-gradient(70% 80% at 62% 38%, #cfcfcf 0%, #8a8a8a 35%, #2b2b2b 75%, #0c0c0c 100%); }
+  background: radial-gradient(70% 80% at 62% 38%, #cfcfcf 0%, #3c3c3c 35%, #2b2b2b 75%, #0c0c0c 100%); }
 .look-stage { position: relative; min-height: clamp(600px, 78svh, 760px); padding: clamp(24px, 4vw, 48px); }
 
 .look-title { position: relative; z-index: 2; margin: 0; text-align: center; white-space: nowrap; text-transform: uppercase;
