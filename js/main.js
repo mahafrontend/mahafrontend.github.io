@@ -112,6 +112,7 @@ function drawBeam() {
     // The two edge texts are optional: skip them if they were removed from the HTML
   if (edgeLeft) placeOnLine(edgeLeft, topLeft, bottomLeft, "left");
   if (edgeRight) placeOnLine(edgeRight, topRight, bottomRight, "right");
+}
 
 if (look) {
   const beamObserver = new ResizeObserver(drawBeam);
