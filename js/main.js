@@ -109,9 +109,9 @@ function drawBeam() {
   beamShape.setAttribute("points",
     [topLeft, topRight, bottomRight, bottomLeft].map(p => `${p.x},${p.y}`).join(" "));
 
-  placeOnLine(edgeLeft, topLeft, bottomLeft, "left");
-  placeOnLine(edgeRight, topRight, bottomRight, "right");
-}
+    // The two edge texts are optional: skip them if they were removed from the HTML
+  if (edgeLeft) placeOnLine(edgeLeft, topLeft, bottomLeft, "left");
+  if (edgeRight) placeOnLine(edgeRight, topRight, bottomRight, "right");
 
 if (look) {
   const beamObserver = new ResizeObserver(drawBeam);
