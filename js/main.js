@@ -69,3 +69,53 @@ if (!reduceMotion) {
     if (s < window.innerHeight) ghost.style.opacity = 1 - s / window.innerHeight;
   }, { passive: true });
 }
+
+// ===== About: draw the light beam from the "o" down to the spotlight =====
+const look = document.querySelector(".look-stage");
+const holeEl = document.querySelector(".o-hole");
+const spotEl = document.querySelector(".spot-light");
+const beamSvg = document.querySelector(".beam");
+const beamShape = document.getElementById("beamShape");
+const edgeLeft = document.querySelector(".edge-left");
+const edgeRight = document.querySelector(".edge-right");
+
+// Put a text label along the line from point a to point b
+function placeOnLine(label, a, b, side) {
+  const angle = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+  const length = Math.hypot(b.x - a.x, b.y - a.y);
+  const start = 0.18 * length;                      // start a little below the "o"
+  const x = a.x + (b.x - a.x) * (start / length);
+  const y = a.y + (b.y - a.y) * (start / length);
+  const shift = -label.offsetHeight - 6; // left text inside the beam, right text outside it
+  label.style.transform = `translate(${x}px, ${y}px) rotate(${angle}deg) translateY(${shift}px)`;
+}
+
+function drawBeam() {
+  const box = look.getBoundingClientRect();
+  const hole = holeEl.getBoundingClientRect();
+  const spot = spotEl.getBoundingClientRect();
+
+  // Top of the beam: the white hole of the "o"
+  const top = { y: hole.top - box.top + hole.height * 0.5 };
+  const topLeft = { x: hole.left - box.left + hole.width * 0.15, y: top.y };
+  const topRight = { x: hole.right - box.left - hole.width * 0.15, y: top.y };
+
+  // Bottom of the beam: the edges of the spotlight
+  const midY = spot.top - box.top + spot.height / 2;
+  const bottomLeft = { x: spot.left - box.left, y: midY };
+  const bottomRight = { x: spot.right - box.left, y: midY };
+
+  beamSvg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+  beamShape.setAttribute("points",
+    [topLeft, topRight, bottomRight, bottomLeft].map(p => `${p.x},${p.y}`).join(" "));
+
+  placeOnLine(edgeLeft, topLeft, bottomLeft, "left");
+  placeOnLine(edgeRight, topRight, bottomRight, "right");
+}
+
+if (look) {
+  const beamObserver = new ResizeObserver(drawBeam);
+  beamObserver.observe(look);
+  window.addEventListener("load", drawBeam);
+  document.fonts && document.fonts.ready.then(drawBeam);
+}
