@@ -55,23 +55,42 @@
   </header>
 
   <main>
-    <!-- ========== ABOUT ========== -->
-    <section class="section about reveal" id="about">
-      <div class="about-photo"><img src="images/maha-bw.png" alt="Maha Abbas"></div>
-      <div class="about-text">
-        <h2>About me <span class="star">✦</span></h2>
-        <p class="about-lead">Hi, I'm Maha — a front-end web developer from Baghdad who loves turning ideas into clean, responsive websites.</p>
-        <p>I'm studying at the University of Information and Communications Technology, and I build my projects with HTML, CSS and JavaScript, adding PHP and MySQL when a project needs a back end. My work so far includes a full-stack coffee ordering app and my graduation project, a website for recording and monitoring epileptic seizures.</p>
-        <p>I care about simple design, readable code and websites that work well on every screen. I'm always learning, and I'm looking for new projects to grow with.</p>
-        <dl class="facts">
-          <div><dt>Based in</dt><dd>Baghdad, Iraq</dd></div>
-          <div><dt>Focus</dt><dd>Front-end development</dd></div>
-          <div><dt>Studying</dt><dd>ICT University</dd></div>
-          <div><dt>Status</dt><dd>Open to projects</dd></div>
-        </dl>
-        <a class="pill" href="#contact">Let's talk <span>✦</span></a>
+    <!-- ========== ABOUT (spotlight poster) ========== -->
+    <section class="look reveal" id="about">
+      <div class="look-stage">
+        <h2 class="look-title" aria-label="About me">ab<span class="o"><span class="o-hole"></span></span>ut me</h2>
+
+        <!-- Light beam (drawn by js/main.js from the "o" to the spotlight) -->
+        <svg class="beam" aria-hidden="true">
+          <defs>
+            <linearGradient id="beamFade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity=".75"/>
+              <stop offset="1" stop-color="#fff" stop-opacity=".35"/>
+            </linearGradient>
+          </defs>
+          <polygon id="beamShape" fill="url(#beamFade)"/>
+        </svg>
+
+        <!-- Text along the two edges of the beam -->
+        <p class="edge edge-left">Front-end web developer from Baghdad</p>
+        <p class="edge edge-right">Turning ideas into clean, responsive websites</p>
+
+        <!-- Spotlight with my photo -->
+        <div class="spot">
+          <img class="spot-photo" src="images/maha-bw.png" alt="Maha Abbas">
+          <span class="spot-light"></span>
+          <span class="spot-shadow"></span>
+        </div>
+
+        <!-- Short bio -->
+        <div class="look-bio">
+          <p class="look-lead">Hi, I'm Maha.</p>
+          <p>I'm studying at the University of Information and Communications Technology, and I build websites with HTML, CSS and JavaScript, adding PHP and MySQL when a project needs a back end. My work includes a full-stack coffee ordering app and my graduation project, a website for recording and monitoring epileptic seizures.</p>
+          <a class="look-btn" href="#contact">Let's talk ✦</a>
+        </div>
       </div>
     </section>
+
     <!-- ========== PROJECTS ========== -->
     <section class="section reveal" id="projects">
       <div class="section-head">
